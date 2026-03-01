@@ -49,4 +49,9 @@ dependencies {
     implementation("io.ktor:ktor-client-serialization:$ktor_version")
     implementation("io.ktor:ktor-client-logging:$ktor_version")
     //implementation("io.ktor:ktor-client-auth:$ktor_version")
+    // Paging 3 core
+    implementation("androidx.paging:paging-runtime-ktx:3.2.1")
+
+   // Paging Compose
+    implementation("androidx.paging:paging-compose:3.2.1")
 }
