@@ -1,4 +1,4 @@
-package com.droid.ffdpboss.home.navigation
+package com.droid.githubuserdetails.home.navigation
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -8,8 +8,9 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.droid.ffdpboss.home.navigation.HomeScreen
 import com.droid.ffdpboss.screen.DetailsScreen
-import com.droid.ffdpboss.screen.SearchResultScreen
+import com.droid.githubuserdetails.screen.HomeScreenPage
 
 @Composable
 fun HomeNavigation(
@@ -21,7 +22,8 @@ fun HomeNavigation(
         startDestination = HomeScreen.Home.route
     ) {
         composable(HomeScreen.Home.route) {
-            SearchResultScreen(navController=navController)
+            //SearchResultScreen(navController=navController)
+            HomeScreenPage(navController)
         }
         composable(
             route = HomeScreen.Details.route+"/{login}/{id}/{avatar_url}/{type}/{score}",

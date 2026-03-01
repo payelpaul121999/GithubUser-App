@@ -35,6 +35,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.paging.LoadState
+import androidx.paging.compose.collectAsLazyPagingItems
 import coil.compose.AsyncImage
 import com.droid.ffdpboss.MediumText
 import com.droid.ffdpboss.auth.GithubViewModel
@@ -51,6 +53,62 @@ fun HomeScreenPage(
     navController: NavController,
     viewModel: GithubViewModel = getViewModel()
 ) {
+
+    val lazyPagingItems = viewModel.events.collectAsLazyPagingItems()
+
+    Scaffold() {
+        val data = it
+        LazyColumn {
+            items(lazyPagingItems.itemCount) { index ->
+                lazyPagingItems[index]?.let { event ->
+                    GithubEventItem(event)
+                }
+            }
+
+            lazyPagingItems.apply {
+                when {
+                    loadState.refresh is LoadState.Loading -> {
+                        item {
+                            Box(
+                                modifier = Modifier.size(200.dp).padding(16.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                /*CircularProgressIndicator(
+                                    modifier = Modifier.align(Alignment.Center)
+                                )*/
+                            }
+                        }
+                    }
+
+                    loadState.append is LoadState.Loading -> {
+                        item {
+                            Box(
+                                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.align(Alignment.Center)
+                                )
+                            }
+                        }
+                    }
+
+                    loadState.refresh is LoadState.Error -> {
+                        val e = loadState.refresh as LoadState.Error
+                        item {
+                            Text("Error: ${e.error.message}")
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+/*@Composable
+fun HomeScreenPage(
+    navController: NavController,
+    viewModel: GithubViewModel = getViewModel()
+) {
     val context = LocalContext.current
     val state by viewModel.state.collectAsState()
         when (state) {
@@ -59,7 +117,7 @@ fun HomeScreenPage(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator()
+                  //  CircularProgressIndicator()
                 }
             }
             is UiState.Success -> {
@@ -88,7 +146,7 @@ fun HomeScreenPage(
             viewModel.fetchEvents(6, 1)
         }
 
-    }
+    }*/
 @Composable
 fun GithubEventItem(event: GitHubEvent) {
 

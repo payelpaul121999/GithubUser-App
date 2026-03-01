@@ -31,6 +31,7 @@ class ApiImpl(
                 parameter("page", page)
                 header("User-Agent", "Ktor-App")
             }
+            Log.e("@@@USER", response)
             Json { ignoreUnknownKeys = true }
                 .decodeFromString(response)
         } catch (e: Exception) {

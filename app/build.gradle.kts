@@ -96,4 +96,6 @@ dependencies {
     // Extended Icons
     implementation("androidx.compose.material:material-icons-extended:1.5.4")
     implementation ("androidx.core:core-splashscreen:1.0.0-beta02")
+    implementation("androidx.paging:paging-compose:3.2.1")
+
 }

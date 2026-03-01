@@ -8,7 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
-import com.droid.ffdpboss.home.navigation.HomeNavigation
+import com.droid.githubuserdetails.home.navigation.HomeNavigation
 import com.droid.ffdpboss.ui.theme.FFDpbossTheme
 
 class HomeActivity : ComponentActivity() {

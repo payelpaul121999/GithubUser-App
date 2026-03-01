@@ -3,9 +3,13 @@ package com.droid.ffdpboss.auth
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.cachedIn
 import com.droid.data.api.Api
 import com.droid.ffdpboss.data.DataPreferences
 import com.droid.data.model.modelGithub.GitHubEvent
+import com.droid.githubuserdetails.paging.GithubPagingSource
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,8 +39,14 @@ sealed class UiState<out T> {
 class GithubViewModel(
     private val api: Api
 ) : ViewModel() {
-
-    private val _state =
+    val events = Pager(
+        config = PagingConfig(
+            pageSize = 20,
+            enablePlaceholders = false
+        ),
+        pagingSourceFactory = { GithubPagingSource(api) }
+    ).flow.cachedIn(viewModelScope)
+   /* private val _state =
         MutableStateFlow<UiState<List<GitHubEvent>>>(UiState.Loading)
     val state: StateFlow<UiState<List<GitHubEvent>>> = _state
     fun fetchEvents(perPage: Int = 10, page: Int = 1) {
@@ -49,5 +59,6 @@ class GithubViewModel(
                 _state.value = UiState.Error(e.message ?: "Unknown Error")
             }
         }
-    }
+    }*/
+
 }
